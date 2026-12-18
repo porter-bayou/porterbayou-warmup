@@ -10,14 +10,16 @@ I work on [Porter Bayou](https://porterbayou.com/). If the server slows down whe
 
 ## Install
 
-1. Check the exact versions below and keep JEI Stuff installed on the server.
-2. Download [pbwarmup-0.2.1.jar](https://github.com/porter-bayou/porterbayou-warmup/releases/download/v0.2.1/pbwarmup-0.2.1.jar) and put it in the server's `mods` directory, replacing any older Warmup JAR. Players do not need it.
+1. Check the versions below and keep JEI Stuff installed on the server.
+2. Download [pbwarmup-0.2.2.jar](https://github.com/porter-bayou/porterbayou-warmup/releases/download/v0.2.2/pbwarmup-0.2.2.jar) and put it in the server's `mods` directory, replacing any older Warmup JAR. Players do not need it.
 3. Restart the server. Look for `[Porter Bayou Warmup] Preparing JEI recipe cache.` and then `Warmed … JEI Stuff loot recipes in … ms`. The server can print `Done` before this work finishes.
 
 | Minecraft | NeoForge builds | JEI Stuff releases tested |
 |---|---|---|
-| 1.21.1 | 21.1.264, 21.1.268 | 1.0.0, 1.1.0, 1.1.1, 1.2.0, 1.2.1, 1.3.0, 1.4.0 |
-| 26.1.2 | 26.1.2.114 | 1.3.0 |
+| 1.21.1 | 21.1.181 and later 21.1.x | 1.0.0, 1.1.0, 1.1.1, 1.2.0, 1.2.1, 1.3.0, 1.4.0 |
+| 26.1.2 | 26.1.2.71 and later 26.1.2.x | 1.3.0 |
+
+Why 21.1.181? On 21.1.180, JEI Stuff 1.4.0 registers its configuration listener on the wrong event bus and the server fails to start, even without Warmup. All seven releases passed login, reconnect and `/reload` on 21.1.181. On 26.1.2, the first stable NeoForge build (.71) worked. Other mods, including JEI itself if installed on the server, can require a newer build. These are minimums, not a claim that I tested every build in between.
 
 The first 1.21.1 JEI Stuff release identifies itself as `1.21.0-1.0.0`; Warmup accepts that exact identifier. The mod descriptor excludes other Minecraft and NeoForge builds. If JEI Stuff is absent or its version is unknown, Warmup skips collection. Vanilla, Fabric, Quilt and Forge are not targets.
 
@@ -73,4 +75,4 @@ export JAVA_HOME=/path/to/jdk-21
 bash build.sh /path/to/PrismLauncher/libraries /path/to/jeistuff-1.21.1-1.4.0.jar
 ```
 
-The build writes `build/pbwarmup-0.2.1.jar`. Compare its SHA-256 with the one on the [0.2.1 release page](https://github.com/porter-bayou/porterbayou-warmup/releases/tag/v0.2.1).
+The build writes `build/pbwarmup-0.2.2.jar`. Compare its SHA-256 with the one on the [0.2.2 release page](https://github.com/porter-bayou/porterbayou-warmup/releases/tag/v0.2.2).
